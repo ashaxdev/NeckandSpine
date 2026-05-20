@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neck & Spine Clinic | Dr. Anish | Kudamaloor, Kottayam</title>
+  <meta name="description" content="Neck & Spine Clinic by Dr. Anish (B.N.Y.S., MSc Psy.) at School Junction, Kudamaloor, Kottayam. FREE Consultation. No drugs, no side effects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-900: #2c6443;
+      --green-800: #163d26;
+      --green-700: #1e5234;
+      --green-600: #276942;
+      --green-500: #2e8050;
+      --green-400: #3a9e62;
+      --green-300: #5dba82;
+      --green-200: #93d4ab;
+      --green-100: #caecd8;
+      --green-50:  #edf7f2;
+      --white: #ffffff;
+      --warm-white: #fafcfb;
+      --text-dark: #0d2818;
+      --text-mid: #3d5c48;
+      --text-light: #7a9e88;
+      --gold: #b8935a;
+      --gold-light: #d4b483;
+      --wa: #25D366;
+      --wa-dark: #1ead52;
+      --red: #e53935;
+      --border: rgba(30,82,52,0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 20px rgba(13,40,24,0.06);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .nav-logo img { height: 40px; width: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green-300); }
+    .nav-brand-main { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--green-900); line-height: 1.1; }
+    .nav-brand-sub { font-size: 0.58rem; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--text-mid); text-decoration: none; font-size: 0.83rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--green-700); }
+    .nav-cta {
+      background: var(--wa); color: white; border: none;
+      padding: 8px 16px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--wa-dark); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { width: 22px; height: 1.5px; background: var(--green-800); border-radius: 2px; display: block; }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: white;
+      padding: 12px 5% 18px;
+      z-index: 999;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(13,40,24,0.08);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; color: var(--text-dark); text-decoration: none; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--green-900);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 5% 70px;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(58,158,98,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow { font-size: 0.68rem; color: var(--green-300); letter-spacing: 3px; text-transform: uppercase; font-weight: 500; margin-bottom: 14px; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700; color: white;
+      line-height: 1.08; margin-bottom: 12px;
+    }
+    .hero h1 .accent { color: var(--green-300); font-style: italic; }
+    .hero-dr { font-size: 0.78rem; color: var(--green-200); margin-bottom: 28px; }
+    .hero-dr strong { color: white; font-weight: 500; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--wa); color: white; text-decoration: none;
+      padding: 13px 22px; border-radius: 7px;
+      font-weight: 600; font-size: 0.86rem;
+      transition: background 0.2s;
+    }
+    .btn-wa:hover { background: var(--wa-dark); }
+    .btn-call {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: rgba(255,255,255,0.78); text-decoration: none;
+      padding: 13px 22px; border-radius: 7px;
+      font-weight: 500; font-size: 0.86rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.2s;
+    }
+    .btn-call:hover { border-color: rgba(255,255,255,0.45); color: white; }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 44px;
+      padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--green-300); line-height: 1; }
+    .stat-label { font-size: 0.65rem; color: rgba(255,255,255,0.38); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 3px; }
+
+    /* Hero image mosaic */
+    .hero-visual { position: relative; z-index: 2; display: grid; grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr; gap: 10px; height: 480px; }
+    .hero-img-main { grid-row: 1 / 3; grid-column: 1; border-radius: 16px; overflow: hidden; }
+    .hero-img-main img, .hero-img-sm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-img-sm { border-radius: 12px; overflow: hidden; }
+    .hero-img-sm:first-of-type { grid-row: 1; grid-column: 2; }
+    .hero-img-sm:last-child { grid-row: 2; grid-column: 2; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 5%; }
+    .sec-label { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .sec-label-line { width: 24px; height: 1.5px; background: var(--green-500); flex-shrink: 0; }
+    .sec-label-text { font-size: 0.65rem; color: var(--green-600); letter-spacing: 3px; text-transform: uppercase; font-weight: 600; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 700; color: var(--text-dark); line-height: 1.18; }
+    .sec-title em { color: var(--green-600); font-style: italic; }
+    .sec-title.light { color: white; }
+    .sec-title.light em { color: var(--green-300); }
+    .sec-desc { font-size: 0.87rem; color: var(--text-mid); line-height: 1.8; margin-top: 10px; }
+    .sec-desc.light { color: rgba(255,255,255,0.52); }
+    .center { text-align: center; }
+    .center .sec-label { justify-content: center; }
+    .center .sec-desc { max-width: 520px; margin-left: auto; margin-right: auto; }
+
+    /* ── TRUST STRIP ── */
+    .trust-strip {
+      background: var(--green-50);
+      border-top: 1px solid var(--green-100);
+      border-bottom: 1px solid var(--green-100);
+      padding: 20px 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; flex-wrap: wrap;
+    }
+    .ts-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 24px;
+      border-right: 1px solid var(--green-100);
+      font-size: 0.78rem; color: var(--green-700); font-weight: 600;
+    }
+    .ts-item:last-child { border-right: none; }
+    .ts-item .ts-icon { font-size: 1.1rem; }
+
+    /* ── CLINIC VIDEO SECTION ── */
+    .clinic-video-section {
+      background: var(--green-900);
+      padding: 80px 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    .clinic-video-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(58,158,98,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .clinic-video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      margin-top: 0;
+    }
+    .clinic-video-highlights {
+      display: flex; flex-direction: column; gap: 0;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; overflow: hidden; margin-top: 24px;
+    }
+    .cvh-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .cvh-row:last-child { border-bottom: none; }
+    .cvh-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-400); flex-shrink: 0; }
+    .cvh-row span { font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+    .clinic-video-player {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .real-video-wrap {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .real-video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ── ABOUT / INTRO ── */
+    .about-section { background: white; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .about-img { border-radius: 12px; overflow: hidden; }
+    .about-img img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .about-img.tall { grid-row: 1 / 3; }
+    .about-img.tall img { height: 100%; min-height: 420px; }
+    .about-text .sec-desc { margin-bottom: 20px; }
+    .pillars { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .pillar { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--border); }
+    .pillar:last-child { border-bottom: none; }
+    .pillar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-400); flex-shrink: 0; }
+    .pillar span { font-size: 0.82rem; color: var(--text-mid); }
+    .dr-contact-box { margin-top: 28px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .dr-contact-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .dr-contact-row:last-child { border-bottom: none; }
+    .dr-ico { width: 34px; height: 34px; background: var(--green-50); border: 1px solid var(--green-100); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; }
+    .dr-contact-row a { font-size: 0.84rem; color: var(--green-700); text-decoration: none; font-weight: 500; }
+    .dr-contact-row a:hover { color: var(--green-900); }
+    .dr-contact-row span { font-size: 0.84rem; color: var(--text-mid); }
+
+    /* ── CONDITIONS ── */
+    .conditions-section { background: var(--green-900); }
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 10px; margin-top: 40px;
+    }
+    .cond-chip {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 14px;
+      display: flex; align-items: center; gap: 9px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .cond-chip:hover { background: rgba(93,186,130,0.12); border-color: rgba(93,186,130,0.3); }
+    .cond-chip .icon { font-size: 1.2rem; flex-shrink: 0; }
+    .cond-chip .name { font-size: 0.79rem; color: rgba(255,255,255,0.82); font-weight: 500; line-height: 1.3; }
+
+    /* ── SERVICES WITH VIDEO ── */
+    .services-section { background: white; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; margin-top: 48px;
+    }
+    .svc-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+      background: white;
+    }
+    .svc-card:hover { box-shadow: 0 12px 40px rgba(13,40,24,0.1); transform: translateY(-3px); }
+
+    /* Service video container */
+    .svc-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--green-900);
+      overflow: hidden;
+    }
+    .svc-video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* Service label overlay */
+    .svc-video-label {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(22,61,38,0.85);
+      border: 1px solid rgba(93,186,130,0.35);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.62rem;
+      color: var(--green-300);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .svc-body { padding: 20px; }
+    .svc-num { font-size: 0.65rem; color: var(--text-light); letter-spacing: 2px; font-weight: 600; margin-bottom: 6px; }
+    .svc-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--green-800); margin-bottom: 7px; }
+    .svc-body p { font-size: 0.8rem; color: var(--text-mid); line-height: 1.7; }
+
+    /* ── WHY ── */
+    .why-section { background: var(--green-900); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 44px; }
+    .why-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 26px 20px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .why-card:hover { background: rgba(93,186,130,0.1); border-color: rgba(93,186,130,0.3); }
+    .why-icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .why-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: white; margin-bottom: 6px; }
+    .why-card p { font-size: 0.78rem; color: rgba(255,255,255,0.52); line-height: 1.65; }
+
+    /* ── TESTIMONIALS ── */
+    .test-section { background: var(--green-50); }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-top: 44px; }
+    .test-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 14px; padding: 26px 22px;
+      transition: box-shadow 0.2s;
+    }
+    .test-card:hover { box-shadow: 0 8px 30px rgba(13,40,24,0.07); }
+    .test-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+    .star { color: #f59e0b; font-size: 0.85rem; }
+    .test-text { font-size: 0.84rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 18px; font-style: italic; }
+    .test-name { font-weight: 600; font-size: 0.82rem; color: var(--green-700); }
+    .test-loc { font-size: 0.72rem; color: var(--text-light); margin-top: 2px; }
+
+    /* ── BOOK CTA ── */
+    .book-section { background: var(--green-700); padding: 80px 5%; }
+    .book-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+    .book-inner .sec-title { color: white; }
+    .book-inner .sec-title em { color: var(--green-200); }
+    .book-banner {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px; padding: 10px 20px;
+      font-size: 0.82rem; color: white; font-weight: 600;
+      margin: 20px 0 12px;
+    }
+    .book-sub { font-size: 0.87rem; color: rgba(255,255,255,0.65); margin-bottom: 28px; line-height: 1.7; }
+    .wa-big {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: white; color: var(--green-800); text-decoration: none;
+      padding: 15px 32px; border-radius: 8px;
+      font-weight: 700; font-size: 0.92rem;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .wa-big:hover { background: var(--green-50); transform: translateY(-2px); }
+    .call-link { display: block; margin-top: 16px; color: rgba(255,255,255,0.72); text-decoration: none; font-size: 0.84rem; font-weight: 500; }
+    .call-link:hover { color: white; }
+
+    /* ── CONTACT ── */
+    .contact-section { background: white; }
+    .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+    .contact-list { margin-top: 28px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .contact-row { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-row:hover { background: var(--green-50); }
+    .c-ico { width: 36px; height: 36px; background: var(--green-50); border: 1px solid var(--green-100); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; }
+    .c-label { font-size: 0.63rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
+    .c-val { font-size: 0.86rem; color: var(--text-dark); font-weight: 500; margin-top: 2px; }
+    .c-val a { color: var(--green-600); text-decoration: none; }
+    .c-val a:hover { text-decoration: underline; }
+    .dir-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 18px;
+      background: var(--green-700); color: white;
+      padding: 11px 22px; border-radius: 8px;
+      text-decoration: none; font-size: 0.83rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .dir-btn:hover { background: var(--green-800); }
+    .map-embed { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    .map-embed iframe { width: 100%; height: 380px; border: none; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-900);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 28px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .foot-logo { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 700; color: white; }
+    .foot-sub { font-size: 0.66rem; color: rgba(255,255,255,0.3); margin-top: 2px; }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot-links a { font-size: 0.76rem; color: rgba(255,255,255,0.42); text-decoration: none; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--green-300); }
+    .foot-copy { font-size: 0.68rem; color: rgba(255,255,255,0.25); }
+
+    /* ── FLOAT WA ── */
+    .float-wa {
+      position: fixed; bottom: 22px; right: 22px; z-index: 998;
+      width: 52px; height: 52px;
+      background: var(--wa); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      font-size: 1.5rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .float-wa:hover { background: var(--wa-dark); transform: scale(1.08); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding: 90px 5% 50px; }
+      .hero-visual { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; height: auto; max-width: 500px; }
+      .hero-img-main { grid-row: 1 / 3; }
+      .clinic-video-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-imgs { max-width: 500px; }
+      .about-img.tall img { min-height: 260px; }
+      .map-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      nav { padding: 0 5%; }
+      section { padding: 52px 5%; }
+      .clinic-video-section { padding: 52px 5%; }
+      .trust-strip { gap: 0; }
+      .ts-item { border-right: none; border-bottom: 1px solid var(--green-100); width: 50%; justify-content: center; }
+      .ts-item:nth-child(3), .ts-item:nth-child(4) { border-bottom: none; }
+      .hero-stats { gap: 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .book-section { padding: 52px 5%; }
+      .conditions-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .test-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero-visual { grid-template-columns: 1fr 1fr; height: 260px; }
+      .hero-img-main { height: 100%; }
+      .hero-img-sm { height: 100%; }
+      .conditions-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .ts-item { width: 100%; }
+      .ts-item:nth-child(3) { border-bottom: 1px solid var(--green-100); }
+      .ts-item:nth-child(4) { border-bottom: none; }
+      nav { height: 60px; }
+      .mobile-menu { top: 60px; }
+      .hero { padding-top: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <img src="neckspine.png" alt="Neck & Spine Clinic" onerror="this.style.display='none'" />
+    <div>
+      <div class="nav-brand-main">Neck &amp; Spine Clinic</div>
+      <div class="nav-brand-sub">Kudamaloor · Kottayam</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#clinic-video">Our Clinic</a>
+    <a href="#conditions">Conditions</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="https://wa.me/919500538543?text=Hello%20Dr.%20Anish%2C%20I%20would%20like%20to%20book%20a%20FREE%20consultation." class="nav-cta" target="_blank" rel="noopener">
+    💬 Free Consult
+  </a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About Dr. Anish</a>
+  <a href="#clinic-video" onclick="closeMenu()">Our Clinic Video</a>
+  <a href="#conditions" onclick="closeMenu()">Conditions Treated</a>
+  <a href="#services" onclick="closeMenu()">Our Therapies</a>
+  <a href="#contact" onclick="closeMenu()">Contact &amp; Location</a>
+  <a href="https://wa.me/919500538543?text=Hello%20Dr.%20Anish%2C%20I%20would%20like%20to%20book%20a%20FREE%20consultation." target="_blank" rel="noopener" style="color:#25D366;font-weight:600;">📲 Book Free Consult on WhatsApp</a>
+  <a href="tel:+919500538543" style="color:var(--green-600);">📞 Call: +91 9500 538 543</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Prakrithi Chikitsa &amp; Holistic Medicine</p>
+    <h1>Heal Your <span class="accent">Neck</span><br>&amp; Spine <em>Naturally</em></h1>
+    <p class="hero-dr"><strong>Dr. Anish</strong> &nbsp;·&nbsp; B.N.Y.S. (5.5 Years), MSc Psychology &nbsp;·&nbsp; Reg. No. 1171</p>
+    <div class="hero-btns">
+      <a class="btn-wa" href="https://wa.me/919500538543?text=Hello%20Dr.%20Anish%2C%20I%20would%20like%20to%20book%20a%20FREE%20consultation." target="_blank" rel="noopener">
+        💬 Book Free Consult
+      </a>
+      <a class="btn-call" href="tel:+919500538543">📞 Call Now</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">8+</div><div class="stat-label">Therapies</div></div>
+      <div><div class="stat-num">10K+</div><div class="stat-label">Healed</div></div>
+      <div><div class="stat-num">FREE</div><div class="stat-label">Consultation</div></div>
+      <div><div class="stat-num">5★</div><div class="stat-label">Patient Trust</div></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-main">
+      <img src="abhyanga.jpg" alt="Ayurvedic Treatment" loading="eager" />
+    </div>
+    <div class="hero-img-sm">
+      <img src="image3.jpg" alt="Herbal Oil Massage" loading="eager" onerror="this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=80&auto=format&fit=crop'" />
+    </div>
+    <div class="hero-img-sm">
+      <img src="panchakarma.jpg" alt="Cupping Therapy" loading="eager" />
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="ts-item"><span class="ts-icon">🌿</span> 100% Natural Healing</div>
+  <div class="ts-item"><span class="ts-icon">🆓</span> Free First Consultation</div>
+  <div class="ts-item"><span class="ts-icon">👨‍⚕️</span> Qualified BNYS Doctor</div>
+  <div class="ts-item"><span class="ts-icon">💊</span> Zero Drugs &amp; Side Effects</div>
+</div>
+
+<!-- CLINIC INTRO VIDEO SECTION -->
+<section class="clinic-video-section" id="clinic-video">
+  <div class="clinic-video-grid">
+    <div class="clinic-video-text">
+      <div class="sec-label" style="margin-bottom:12px;">
+        <div class="sec-label-line" style="background:var(--green-400)"></div>
+        <span class="sec-label-text" style="color:var(--green-300)">About Our Clinic</span>
+      </div>
+      <h2 class="sec-title light">See Our Healing <em>Space</em> for Yourself</h2>
+      <p class="sec-desc light">Take a virtual tour of Neck &amp; Spine Clinic — our calm, professional, and welcoming space designed for natural recovery. See our treatment rooms, equipment, and meet Dr. Anish.</p>
+      <div class="clinic-video-highlights">
+        <div class="cvh-row"><div class="cvh-dot"></div><span>State-of-the-art physiotherapy &amp; chiropractic setup</span></div>
+        <div class="cvh-row"><div class="cvh-dot"></div><span>Dedicated Ayurveda &amp; Panchakarma room</span></div>
+        <div class="cvh-row"><div class="cvh-dot"></div><span>Separate male &amp; female therapy areas</span></div>
+        <div class="cvh-row"><div class="cvh-dot"></div><span>Calm, hygienic, and peaceful environment</span></div>
+        <div class="cvh-row"><div class="cvh-dot"></div><span>Located at School Junction, Kudamaloor, Kottayam</span></div>
+      </div>
+    </div>
+
+    <!-- CLINIC VIDEO — YouTube embed (autoplay, muted, loop) -->
+    <div class="clinic-video-player">
+      <div class="real-video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/fg9csmhh_qA?autoplay=1&mute=1&loop=1&playlist=fg9csmhh_qA&controls=1&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+          title="Neck & Spine Clinic Tour">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT DR -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="sec-label"><div class="sec-label-line"></div><span class="sec-label-text">About Dr. Anish</span></div>
+      <h2 class="sec-title">Treating Body, <em>Mind</em> &amp; Spirit as One</h2>
+      <p class="sec-desc">Nature has divided our being into three: Body, Mind, and Soul. Our daily routine, food habits, and lifestyle directly affect all three. Maintaining health through Panchakarma therapy is the most sustainable path to true wellness.</p>
+      <p class="sec-desc">Certified naturopathic physician with 5.5 years of specialised training. Expert in spinal health, Ayurveda, and psychosomatic wellness — dedicated to drug-free, surgery-free healing through nature.</p>
+      <div class="pillars" style="margin-top:20px;">
+        <div class="pillar"><div class="pillar-dot"></div><span>Eat three nutritious meals daily at proper times</span></div>
+        <div class="pillar"><div class="pillar-dot"></div><span>Drink 2–3 litres of water daily for cellular hydration</span></div>
+        <div class="pillar"><div class="pillar-dot"></div><span>Pray twice a day and maintain a positive mindset</span></div>
+        <div class="pillar"><div class="pillar-dot"></div><span>Limit mobile phone use to one hour per day</span></div>
+        <div class="pillar"><div class="pillar-dot"></div><span>Exercise for at least one hour every day</span></div>
+      </div>
+      <div class="dr-contact-box">
+        <div class="dr-contact-row"><div class="dr-ico">📞</div><a href="tel:+919500538543">+91 9500 538 543</a></div>
+        <div class="dr-contact-row"><div class="dr-ico">✉️</div><a href="mailto:neckandspineclinic@gmail.com">neckandspineclinic@gmail.com</a></div>
+        <div class="dr-contact-row"><div class="dr-ico">⏰</div><span>Mon – Sat: 8:00 AM – 8:00 PM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDITIONS TREATED -->
+<section class="conditions-section" id="conditions">
+  <div class="center">
+    <div class="sec-label" style="justify-content:center;"><div class="sec-label-line" style="background:var(--green-400)"></div><span class="sec-label-text" style="color:var(--green-300)">Most Treatable Diseases</span><div class="sec-label-line" style="background:var(--green-400)"></div></div>
+    <h2 class="sec-title light">Conditions We <em>Treat</em></h2>
+    <p class="sec-desc light">Drug-free, natural treatment for a wide range of chronic and acute conditions — from spine problems to systemic disorders.</p>
+  </div>
+  <div class="conditions-grid">
+    <div class="cond-chip"><span class="icon">🧠</span><span class="name">Stroke &amp; Paralysis</span></div>
+    <div class="cond-chip"><span class="icon">⚡</span><span class="name">Migraine &amp; Headaches</span></div>
+    <div class="cond-chip"><span class="icon">🦴</span><span class="name">Disc Problems</span></div>
+    <div class="cond-chip"><span class="icon">🦵</span><span class="name">Knee Pain</span></div>
+    <div class="cond-chip"><span class="icon">🏃</span><span class="name">Sports Injuries</span></div>
+    <div class="cond-chip"><span class="icon">🩻</span><span class="name">Fractures (Rehab)</span></div>
+    <div class="cond-chip"><span class="icon">🔩</span><span class="name">Joint Dislocation</span></div>
+    <div class="cond-chip"><span class="icon">💪</span><span class="name">Pain Management</span></div>
+    <div class="cond-chip"><span class="icon">🤲</span><span class="name">Numbness – Hands &amp; Legs</span></div>
+    <div class="cond-chip"><span class="icon">⚖️</span><span class="name">Weight Reduction</span></div>
+    <div class="cond-chip"><span class="icon">🩺</span><span class="name">Metabolic Disorders</span></div>
+    <div class="cond-chip"><span class="icon">🫁</span><span class="name">Digestive Disorders</span></div>
+    <div class="cond-chip"><span class="icon">🌡️</span><span class="name">Hormonal Imbalance</span></div>
+    <div class="cond-chip"><span class="icon">🧘</span><span class="name">Stress &amp; Anxiety</span></div>
+    <div class="cond-chip"><span class="icon">🦶</span><span class="name">Foot &amp; Heel Pain</span></div>
+    <div class="cond-chip"><span class="icon">💆</span><span class="name">Neck &amp; Back Pain</span></div>
+  </div>
+</section>
+
+<!-- SERVICES WITH VIDEO -->
+<section class="services-section" id="services">
+  <div class="center">
+    <div class="sec-label"><div class="sec-label-line"></div><span class="sec-label-text">Our Treatments</span><div class="sec-label-line"></div></div>
+    <h2 class="sec-title">Comprehensive <em>Healing</em> Therapies</h2>
+    <p class="sec-desc">From ancient Ayurvedic wisdom to modern physiotherapy — a full spectrum of treatments for lasting relief. No drugs. No side effects.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- 01 PANCHAKARMA -->
+    <div class="svc-card">
+      <div class="svc-video-wrap">
+        <div class="svc-video-label">Ayurveda</div>
+        <iframe
+          src="https://www.youtube.com/embed/nNgzIi1iH1I?autoplay=1&mute=1&loop=1&playlist=nNgzIi1iH1I&controls=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen loading="lazy" title="Panchakarma">
+        </iframe>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">01 · AYURVEDA</div>
+        <h3>Panchakarma</h3>
+        <p>Traditional Ayurvedic detoxification and rejuvenation. Balances the five elements to promote deep healing and immunity.</p>
+      </div>
+    </div>
+
+    <!-- 02 CHIROPRACTIC -->
+    <div class="svc-card">
+      <div class="svc-video-wrap">
+        <div class="svc-video-label">Spinal Care</div>
+        <iframe
+          src="https://www.youtube.com/embed/Aey3HM8ISUA?autoplay=1&mute=1&loop=1&playlist=Aey3HM8ISUA&controls=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen loading="lazy" title="Chiropractic Care">
+        </iframe>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">02 · SPINAL CARE</div>
+        <h3>Chiropractic Care</h3>
+        <p>Manual spinal adjustments to relieve neck, back, and joint pain. Improves posture, flexibility, and nerve function.</p>
+      </div>
+    </div>
+
+    <!-- 03 PHYSIOTHERAPY -->
+    <div class="svc-card">
+      <div class="svc-video-wrap">
+        <div class="svc-video-label">Rehabilitation</div>
+        <iframe
+          src="https://www.youtube.com/embed/kpnJEM4pl40?autoplay=1&mute=1&loop=1&playlist=kpnJEM4pl40&controls=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen loading="lazy" title="Physiotherapy">
+        </iframe>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">03 · REHABILITATION</div>
+        <h3>Physiotherapy</h3>
+        <p>Evidence-based physical rehabilitation using therapeutic exercises to restore movement and strength. Ideal for sports injuries.</p>
+      </div>
+    </div>
+
+    <!-- 04 REFLEXOLOGY -->
+    <div class="svc-card">
+      <div class="svc-video-wrap">
+        <div class="svc-video-label">Reflexology</div>
+        <iframe
+          src="https://www.youtube.com/embed/ovaW0094NOg?autoplay=1&mute=1&loop=1&playlist=ovaW0094NOg&controls=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen loading="lazy" title="Foot Reflexology">
+        </iframe>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">04 · REFLEXOLOGY</div>
+        <h3>Foot Reflexology</h3>
+        <p>Targeted pressure on reflex points of the feet to stimulate organs and promote whole-body wellness and relaxation.</p>
+      </div>
+    </div>
+
+    <!-- 05 EXERCISE THERAPY -->
+    <div class="svc-card">
+      <div class="svc-video-wrap">
+        <div class="svc-video-label">Detox</div>
+        <iframe
+          src="https://www.youtube.com/embed/ptOn7OJaA80?autoplay=1&mute=1&loop=1&playlist=ptOn7OJaA80&controls=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen loading="lazy" title="Exercise Therapy">
+        </iframe>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">05 · DETOX</div>
+        <h3>Exercise Therapy</h3>
+        <p>Ancient suction technique to draw out toxins, improve blood circulation, and relieve deep muscular tension and pain.</p>
+      </div>
+    </div>
+
+    <!-- 06 MASSAGE -->
+    <div class="svc-card">
+      <div class="svc-video-wrap">
+        <div class="svc-video-label">Relaxation</div>
+        <iframe
+          src="https://www.youtube.com/embed/fSWEOAFDwCE?autoplay=1&mute=1&loop=1&playlist=fSWEOAFDwCE&controls=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen loading="lazy" title="Massage Therapy">
+        </iframe>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">06 · RELAXATION</div>
+        <h3>Massage Therapy</h3>
+        <p>Therapeutic massage to relieve muscular tension, reduce stress, enhance blood flow, and promote deep relaxation.</p>
+      </div>
+    </div>
+
+    <!-- 07 ACUPUNCTURE -->
+    <div class="svc-card">
+      <div class="svc-video-wrap">
+        <div class="svc-video-label">Energy Healing</div>
+        <iframe
+          src="https://www.youtube.com/embed/rPGRO040ogY?autoplay=1&mute=1&loop=1&playlist=rPGRO040ogY&controls=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen loading="lazy" title="Acupuncture">
+        </iframe>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">07 · ENERGY HEALING</div>
+        <h3>Acupuncture</h3>
+        <p>Fine needles at energy meridian points to restore the body's natural prana flow and treat migraine and chronic pain.</p>
+      </div>
+    </div>
+
+    <!-- 08 SHIRODHARA -->
+    <div class="svc-card">
+      <div class="svc-video-wrap">
+        <div class="svc-video-label">Wellness</div>
+        <iframe
+          src="https://www.youtube.com/embed/NUKURUY1UTw?autoplay=1&mute=1&loop=1&playlist=NUKURUY1UTw&controls=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen loading="lazy" title="Shirodhara">
+        </iframe>
+      </div>
+      <div class="svc-body">
+        <div class="svc-num">08 · WELLNESS</div>
+        <h3>Shirodhara</h3>
+        <p>Guided pranayama, meditation, and therapeutic care to build strength, flexibility, and lasting mental wellness.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="center">
+    <div class="sec-label" style="justify-content:center;"><div class="sec-label-line" style="background:var(--green-400)"></div><span class="sec-label-text" style="color:var(--green-300)">Why Choose Us</span><div class="sec-label-line" style="background:var(--green-400)"></div></div>
+    <h2 class="sec-title light">Healing Rooted in <em>Trust</em></h2>
+    <p class="sec-desc light">Every patient deserves compassionate, drug-free care with honest guidance and visible results.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🆓</div><h3>Free Consultation</h3><p>Your first consultation is completely free. No hidden charges. Just expert guidance on your healing path.</p></div>
+    <div class="why-card"><div class="why-icon">🌿</div><h3>No Drugs, No Side Effects</h3><p>Pure naturopathic and Ayurvedic healing methods only. Safe, natural, and effective.</p></div>
+    <div class="why-card"><div class="why-icon">👨‍⚕️</div><h3>Expert BNYS Doctor</h3><p>Qualified physician with 5.5 years specialised training in spinal and psychological wellness.</p></div>
+    <div class="why-card"><div class="why-icon">🎯</div><h3>Root Cause Focus</h3><p>We identify and treat the root cause, not just symptoms, for long-lasting genuine recovery.</p></div>
+    <div class="why-card"><div class="why-icon">👥</div><h3>Male &amp; Female Therapists</h3><p>Both male and female therapists are available so every patient feels comfortable and at ease.</p></div>
+    <div class="why-card"><div class="why-icon">⚡</div><h3>Sports Injury Specialist</h3><p>Experienced in sports injuries, fracture rehabilitation, and performance recovery for active individuals.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="test-section">
+  <div class="center">
+    <div class="sec-label"><div class="sec-label-line"></div><span class="sec-label-text">Patient Stories</span><div class="sec-label-line"></div></div>
+    <h2 class="sec-title">Words from Our <em>Patients</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="test-text">"I had severe neck pain for years. After just 10 sessions of chiropractic care and Panchakarma, I feel like a completely new person. The free consultation was a great start — Dr. Anish is truly gifted."</p>
+      <div class="test-name">Priya Mathew</div><div class="test-loc">Kottayam</div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="test-text">"My disc problem was causing unbearable pain. The cupping therapy and acupuncture sessions completely relieved it. No drugs, no side effects — exactly as promised. Dr. Anish explains everything patiently."</p>
+      <div class="test-name">Suresh Kumar</div><div class="test-loc">Kudamaloor</div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="test-text">"Excellent clinic for yoga and stress relief therapy. Dr. Anish's holistic approach combining physiotherapy with yoga has transformed my health and mental well-being significantly."</p>
+      <div class="test-name">Asha George</div><div class="test-loc">Changanacherry</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK CTA -->
+<section class="book-section" id="book">
+  <div class="book-inner">
+    <h2 class="sec-title">Start Your <em>Healing</em> Journey Today</h2>
+    <div class="book-banner">🎉 &nbsp;First Consultation is Absolutely FREE — No Obligations</div>
+    <p class="book-sub">Chat with us on WhatsApp to book your free appointment instantly. Our team will guide you to the right treatment — no drugs, no side effects, no waiting.</p>
+    <a class="wa-big" href="https://wa.me/919500538543?text=Hello%20Dr.%20Anish%2C%20I%20would%20like%20to%20book%20a%20FREE%20consultation%20at%20Neck%20%26%20Spine%20Clinic.%20Please%20let%20me%20know%20available%20slots." target="_blank" rel="noopener">
+      <span style="font-size:1.2rem;">💬</span> Book FREE Consult via WhatsApp
+    </a>
+    <a class="call-link" href="tel:+919500538543">Or call us: +91 9500 538 543</a>
+  </div>
+</section>
+
+<!-- CONTACT & MAP -->
+<section class="contact-section" id="contact">
+  <div class="map-grid">
+    <div>
+      <div class="sec-label"><div class="sec-label-line"></div><span class="sec-label-text">Find Us</span></div>
+      <h2 class="sec-title">Visit Us in <em>Kudamaloor</em></h2>
+      <div class="contact-list">
+        <div class="contact-row">
+          <div class="c-ico">📍</div>
+          <div><div class="c-label">Address</div><div class="c-val">School Junction, Kudamaloor, Kottayam, Kerala</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-ico">📞</div>
+          <div><div class="c-label">Phone (For Appointment)</div><div class="c-val"><a href="tel:+919500538543">+91 9500 538 543</a></div></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-ico">✉️</div>
+          <div><div class="c-label">Email</div><div class="c-val"><a href="mailto:neckandspineclinic@gmail.com">neckandspineclinic@gmail.com</a></div></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-ico">⏰</div>
+          <div><div class="c-label">Hours</div><div class="c-val">Monday – Saturday: 8:00 AM – 8:00 PM</div></div>
+        </div>
+      </div>
+      <a class="dir-btn" href="https://maps.app.goo.gl/hAiuWW7sWdMVzd2G9" target="_blank" rel="noopener">
+        📍 Get Directions
+      </a>
+    </div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.5!2d76.52!3d9.58!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMzQnNDkuOCJOIDc2wrAzMScxMi4wIkU!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Neck and Spine Clinic Location"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="foot-logo">Neck &amp; Spine Clinic</div>
+    <div class="foot-sub">School Junction, Kudamaloor, Kottayam · Free Consultation</div>
+  </div>
+  <div class="foot-links">
+    <a href="#about">About</a>
+    <a href="#conditions">Conditions</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="foot-copy">© <span id="footerYear"></span> Neck &amp; Spine Clinic · No Drugs · No Side Effects</div>
+</footer>
+
+<!-- FLOATING WA -->
+<a class="float-wa" href="https://wa.me/919500538543?text=Hello%20Dr.%20Anish%2C%20I%20would%20like%20to%20book%20a%20FREE%20consultation." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  /* ── AUTO YEAR IN FOOTER ── */
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+  /* ── MOBILE MENU ── */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobileMenu');
+    const ham = document.querySelector('.hamburger');
+    if (menu && ham && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
